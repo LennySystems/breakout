@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lenny Systems: Breakout</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #10141c; color: #e8ecf2;
-         font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
-  main { max-width: 34rem; padding: 2rem; }
-  h1 { font-size: 2.2rem; margin: 0 0 .5rem; }
-  .dots { font-size: 2rem; letter-spacing: .4rem; margin: 1rem 0; }
-  a { color: #ffcc4d; }
+  html, body { margin: 0; height: 100%; background: #10141c; color: #e8ecf2;
+               font: 18px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; place-items: center; }
+  canvas { display: block; background: #0a0d13; border: 2px solid #2a3344; border-radius: 6px;
+           max-width: 96vw; max-height: 92vh; cursor: none; }
+  #difficulty { display: flex; justify-content: center; gap: 14px; margin: 0 0 .6rem; }
+  #difficulty button { font: bold 16px system-ui, sans-serif; padding: .45rem 1.1rem; border-radius: 10px;
+                       border: 2px solid var(--c); background: transparent; color: #e8ecf2; cursor: pointer; }
+  #difficulty button.on { background: var(--c); color: #0a0d13; box-shadow: 0 0 14px var(--c); }
+  #difficulty button.newgame { --c: #8a96aa; margin-left: 18px; }
+  #difficulty button:disabled { opacity: .35; cursor: default; }
+  p a { color: #8a96aa; }
+  p { margin: .5rem 0 0; text-align: center; color: #8a96aa; font-size: 15px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Breakout</h1>
-  <div class="dots" aria-hidden="true">🟥🟧🟨🟩🟦</div>
-  <p>Being built live on stream, from an empty folder, with Claude.</p>
-  <p>Watch it come together on <a href="https://twitch.tv/lennysystems">Twitch</a> or
-     <a href="https://www.youtube.com/@lennysystems">YouTube</a>, then come back here to play.</p>
-  <p>Last time it was Connect Four: <a href="https://lennysystems-connect-four.pages.dev">play it here</a>.</p>
-</main>
+<div>
+  <div id="difficulty"></div>
+  <canvas id="game" width="800" height="600"></canvas>
+  <p>Mouse or ← → to move · Click or Space to launch · P to pause · 1 2 3 difficulty · N for new game · <a href="https://github.com/LennySystems/breakout">code (MIT)</a></p>
+</div>
+<script src="game.js"></script>
 </body>
 </html>
